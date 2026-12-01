@@ -1,4 +1,5 @@
 from collections import Counter, defaultdict
+from math import prod
 
 MOST_COMMON = True
 LEAST_COMMON = False
@@ -32,6 +33,9 @@ def find_common_old(list_nums: [int], top_n_length = 3, common=MOST_COMMON):
     return [value[1][0] for value in to_return_values]
 
 def multiply(*args):
+    return prod(args)
+
+def multiply_old(*args):
     value = -1
     for arg in args:
         if value == -1:
@@ -56,3 +60,13 @@ print(multiply(*(find_common(puzzle_data))))
 
 # Least Common
 print(multiply(*(find_common(puzzle_data, common=LEAST_COMMON))))
+
+# Onliners
+
+print()
+print("From one liner most common")
+print(prod(map(lambda x: int(x[0]), Counter(puzzle_data).most_common(3))))
+
+print()
+print("From one liner")
+print(prod(map(lambda x: int(x[0]), Counter(puzzle_data).most_common()[:-3-1: -1])))
