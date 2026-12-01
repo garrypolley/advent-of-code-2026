@@ -1,10 +1,18 @@
-from collections import defaultdict
+from collections import Counter, defaultdict
 
 MOST_COMMON = True
 LEAST_COMMON = False
 
 
 def find_common(list_nums: [int], top_n_length = 3, common=MOST_COMMON):
+    counts = Counter[int](list_nums)
+
+    if common:
+        return [i[0] for i in counts.most_common(top_n_length)]
+    return [i[0] for i in counts.most_common()[:-top_n_length-1:-1]]
+
+
+def find_common_old(list_nums: [int], top_n_length = 3, common=MOST_COMMON):
     counts = defaultdict[int, int](lambda: 0)
 
     # convert to int just to be sure
@@ -35,12 +43,13 @@ def multiply(*args):
 
 one_list = [1,2,3,4,5, 4, 3, 6, 10, 5, 4]
 
-# print(find_most_common(one_list))
+print(find_common(one_list))
 
-# print(multiply(*find_common(one_list)))
+print(multiply(*find_common(one_list)))
 
 with open('./puzzle_input.txt') as data:
     puzzle_data = data.readlines()
+    puzzle_data = [int(data) for data in puzzle_data]
 
 # Most common
 print(multiply(*(find_common(puzzle_data))))
