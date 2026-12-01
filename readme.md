@@ -1,0 +1,1 @@
+This is  repo for advent of code 2026. By goal is to do this all by hand.  Like in the days of old, before the robots took Christmas.
