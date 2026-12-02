@@ -20,7 +20,7 @@ def compute_single_distance(start, end):
     # print(f"New order is: {new_order=}")
     distance = new_order.index(end)
     # print(f"Distance is: {distance} for letters {start=}, {end=}")
-    return distance if distance > 0 else 6
+    return distance if distance > 0 else len(order)
 
 
 def compute_total_distance(word, start_letter='r'):
