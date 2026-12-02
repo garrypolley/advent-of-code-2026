@@ -17,10 +17,11 @@ order_max = order * 2
 def compute_single_distance(start, end):
     new_index = order_max.index(start)
     new_order = order_max[new_index:]
-    # print(f"New order is: {new_order=}")
-    distance = new_order.index(end)
-    # print(f"Distance is: {distance} for letters {start=}, {end=}")
-    return distance if distance > 0 else len(order)
+
+    # Always start at the next letter, so we do max distance
+    # if start and end letter are the same
+    distance = new_order.index(end,1)
+    return distance
 
 
 def compute_total_distance(word, start_letter='r'):
