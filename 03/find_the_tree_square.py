@@ -40,6 +40,7 @@ def count_trees_by_start(matrix:[[str]] = None, to_count_letter="#", start_row_p
             continue
 
         # Now check if we've got a square from our start to this letter in the row
+        # Also don't break out the matrix
         if letter == to_count_letter:
             bottom_left_letter = matrix[start_row_position + distance][start_column_position]
             bottom_right_letter = matrix[start_row_position + distance][start_column_position + distance]
@@ -104,3 +105,10 @@ expected_ones = [
 
 for n, ex in enumerate(expected_ones, start=1):
     test_matrix(1, ex, "#", n)
+
+# Do the puzzle
+with open('./puzzle_input.txt') as f:
+    puzzle_data = ''.join(f.readlines())
+
+print("Result is:")
+print(count_trees(string_to_matrix(puzzle_data)))
